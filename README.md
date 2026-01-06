@@ -6,9 +6,9 @@ Sistema de planificación de turnos para supervisores mineros desarrollado en Re
 
 Esta aplicación permite generar automáticamente un cronograma de turnos para 3 supervisores de perforación en una empresa minera, cumpliendo las siguientes reglas fundamentales:
 
-1. ✅ Siempre debe haber **EXACTAMENTE 2 supervisores perforando**
-2. ❌ NUNCA deben estar 3 supervisores perforando al mismo tiempo
-3. ❌ NUNCA debe haber solo 1 supervisor perforando (una vez que S3 entró)
+1.  Siempre debe haber **EXACTAMENTE 2 supervisores perforando**
+2.  NUNCA deben estar 3 supervisores perforando al mismo tiempo
+3.  NUNCA debe haber solo 1 supervisor perforando (una vez que S3 entró)
 4.  El Supervisor 1 (S1) SIEMPRE cumple el régimen completo sin modificaciones
 5.  Los Supervisores 2 y 3 (S2, S3) se ajustan para cumplir las reglas
 
@@ -23,7 +23,7 @@ Esta aplicación permite generar automáticamente un cronograma de turnos para 3
 | Descanso | D | ⚫ Gris | Días libres |
 | Vacío | - | ⚪ Blanco | No activo |
 
-## 🚀 Instalación y Ejecución
+##  Instalación y Ejecución
 
 ### Requisitos Previos
 - Node.js (v14 o superior)

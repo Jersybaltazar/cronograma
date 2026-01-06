@@ -1,0 +1,103 @@
+.error-panel {
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+  border-radius: 12px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.error-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #fee2e2;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.error-header:hover {
+  background: #fecaca;
+}
+
+.error-header h3 {
+  margin: 0;
+  color: #dc2626;
+  font-size: 1.1rem;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #dc2626;
+  cursor: pointer;
+}
+
+.error-content {
+  padding: 20px;
+}
+
+.error-group {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.error-group:last-of-type {
+  margin-bottom: 16px;
+}
+
+.error-group.critical {
+  background: #fee2e2;
+  border-left: 4px solid #dc2626;
+}
+
+.error-group.warning {
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+}
+
+.error-group.pattern {
+  background: #fff7ed;
+  border-left: 4px solid #ea580c;
+}
+
+.error-group h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+}
+
+.error-days {
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-family: monospace;
+}
+
+.error-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.85rem;
+}
+
+.error-list li {
+  margin-bottom: 4px;
+}
+
+.error-list .more {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.error-note {
+  background: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+.error-note strong {
+  color: #374151;
+}

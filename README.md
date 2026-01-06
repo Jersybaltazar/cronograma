@@ -1,70 +1,117 @@
-# Getting Started with Create React App
+#  Cronograma de Supervisores de Perforación
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sistema de planificación de turnos para supervisores mineros desarrollado en React.
 
-## Available Scripts
+##  Descripción
 
-In the project directory, you can run:
+Esta aplicación permite generar automáticamente un cronograma de turnos para 3 supervisores de perforación en una empresa minera, cumpliendo las siguientes reglas fundamentales:
 
-### `npm start`
+1. ✅ Siempre debe haber **EXACTAMENTE 2 supervisores perforando**
+2. ❌ NUNCA deben estar 3 supervisores perforando al mismo tiempo
+3. ❌ NUNCA debe haber solo 1 supervisor perforando (una vez que S3 entró)
+4.  El Supervisor 1 (S1) SIEMPRE cumple el régimen completo sin modificaciones
+5.  Los Supervisores 2 y 3 (S2, S3) se ajustan para cumplir las reglas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+##  Estados de un Supervisor
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Estado | Código | Color | Descripción |
+|--------|--------|-------|-------------|
+| Subida | S | 🔵 Azul | Viaje al campo (1 día) |
+| Inducción | I | 🟡 Amarillo | Capacitación (1-5 días) |
+| Perforación | P | 🟢 Verde | Trabajo efectivo |
+| Bajada | B | 🔴 Rojo | Retorno (1 día) |
+| Descanso | D | ⚫ Gris | Días libres |
+| Vacío | - | ⚪ Blanco | No activo |
 
-### `npm test`
+## 🚀 Instalación y Ejecución
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Requisitos Previos
+- Node.js (v14 o superior)
+- npm (v6 o superior)
 
-### `npm run build`
+### Instalación Local
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# Clonar el repositorio
+git clone <URL_DEL_REPOSITORIO>
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Navegar al directorio
+cd supervisor-scheduler-react
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Instalar dependencias
+npm install
 
-### `npm run eject`
+# Iniciar en modo desarrollo
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+La aplicación estará disponible en `http://localhost:3000`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Build para Producción
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Esto genera una carpeta `build/` con los archivos optimizados para producción.
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+##  Casos de Prueba Obligatorios
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+La aplicación incluye botones de acceso rápido para los siguientes casos de prueba:
 
-### Code Splitting
+| Caso | Régimen | Inducción | Días Perforación |
+|------|---------|-----------|------------------|
+| 1 | 14x7 | 5 días | 90 días |
+| 2 | 21x7 | 3 días | 90 días |
+| 3 | 10x5 | 2 días | 90 días |
+| 4 | 14x6 | 4 días | 95 días |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+##  Tecnologías Utilizadas
 
-### Analyzing the Bundle Size
+- **React** - Librería de UI
+- **JavaScript ES6+** - Lenguaje de programación
+- **CSS3** - Estilos y animaciones
+- **Create React App** - Configuración del proyecto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+##  Estructura del Proyecto
 
-### Making a Progressive Web App
+```
+supervisor-scheduler-react/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── ScheduleForm.js      # Formulario de configuración
+│   │   ├── ScheduleForm.css
+│   │   ├── ScheduleTable.js     # Tabla del cronograma
+│   │   ├── ScheduleTable.css
+│   │   ├── Legend.js            # Leyenda de estados
+│   │   ├── Legend.css
+│   │   ├── ErrorPanel.js        # Panel de errores
+│   │   ├── ErrorPanel.css
+│   │   ├── Statistics.js        # Estadísticas
+│   │   └── Statistics.css
+│   ├── utils/
+│   │   └── schedulerAlgorithm.js # Algoritmo principal
+│   ├── App.js
+│   ├── App.css
+│   └── index.js
+├── package.json
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+##  Algoritmo
 
-### Advanced Configuration
+El algoritmo sigue la siguiente lógica:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. **S1** se genera primero siguiendo el régimen completo sin modificaciones
+2. **S3** se calcula para entrar justo a tiempo de cubrir cuando S1 baje por primera vez
+3. **S2** se ajusta dinámicamente para:
+   - Bajar cuando S3 empiece a perforar (evitar 3 perforando)
+   - Volver antes de que S3 baje (mantener 2 perforando)
+4. Se aplica una **optimización** iterativa para corregir conflictos restantes
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
